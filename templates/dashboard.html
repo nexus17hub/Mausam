@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mausam | Your Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e5f4ff, #f5faff, #eaf3ff);
+            color: #263f54;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #236c91;
+            margin-bottom: 45px;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+            color: #205c80;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #637c8d;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #286b91;
+            margin-bottom: 20px;
+        }
+
+        .interest-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .interest-card {
+            background: white;
+            padding: 23px;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(40, 90, 120, 0.07);
+            border: 1px solid #e2f0f8;
+            transition: 0.3s;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(40, 90, 120, 0.12);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 13px;
+        }
+
+        .emoji {
+            font-size: 30px;
+        }
+
+        .interest-card h3 {
+            color: #286b91;
+            font-size: 17px;
+        }
+
+        .description {
+            color: #637c8d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .focus {
+            color: #287ca6;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .note {
+            margin-top: 30px;
+            background: #dceefa;
+            padding: 22px;
+            border-radius: 14px;
+            color: #286b91;
+            line-height: 1.7;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 12px 25px;
+            background: #287ca6;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #1d6288;
+        }
+
+        @media (max-width: 650px) {
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+
+            .interest-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">☀ MAUSAM</div>
+
+        <section class="welcome">
+
+            <h1>Welcome to Your Mausam Dashboard!</h1>
+
+            <p>
+                Your weather experience is becoming personal.
+                Here's the information that matters to you.
+            </p>
+
+        </section>
+
+        <h2 class="section-title">
+            Your Personalized Weather Interests
+        </h2>
+
+        <div class="interest-grid">
+
+            {% for item in dashboard_data %}
+
+                <div class="interest-card">
+
+                    <div class="card-heading">
+
+                        <span class="emoji">{{ item.emoji }}</span>
+
+                        <h3>{{ item.title }}</h3>
+
+                    </div>
+
+                    <p class="description">
+                        {{ item.description }}
+                    </p>
+
+                    <p class="focus">
+                        {{ item.focus }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="note">
+
+            <strong>Made for you!</strong>
+
+            <p>
+                Mausam brings together weather information
+                based on your interests, activities and daily needs.
+            </p>
+
+        </div>
+
+        <a href="/interests" class="back-btn">
+            Change My Interests
+        </a>
+
+    </div>
+
+</body>
+
+</html>
